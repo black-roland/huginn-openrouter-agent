@@ -1,0 +1,6 @@
+*.gem
+/.bundle/
+/coverage/
+/spec/huginn/
+/tmp/
+/vendor/

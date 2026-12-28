@@ -8,8 +8,8 @@ Gem::Specification.new do |spec|
   spec.authors       = ['Black Roland']
   spec.email         = ['iam@roland.black']
 
-  spec.summary       = 'Huginn agent for the OpenRouter chat API'
-  spec.description   = 'Synchronous OpenRouter LLM agent for Huginn, with structured output and configurable message history.'
+  spec.summary       = 'Huginn agents for the OpenRouter chat and batch APIs'
+  spec.description   = 'Synchronous and batch OpenRouter LLM agents for Huginn, with structured output and configurable message history.'
 
   spec.homepage      = 'https://github.com/black-roland/huginn-openrouter-agent'
   spec.license       = 'MIT'

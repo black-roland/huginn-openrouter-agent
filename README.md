@@ -19,3 +19,13 @@ Synchronous `POST /chat/completions`. Dry run performs a real request. Default s
 `response_format` is `text`, `json_object`, or `json_schema`. For `json_schema`, set `json_schema` to a raw JSON Schema or to `{ "name", "strict", "schema" }`. Parsed output is added as `json`; the raw text stays in `message`.
 
 `output_mode` `merge` keeps the incoming payload and overlays the completion fields.
+
+## OpenrouterBatchLlmAgent
+
+OpenRouter's inline Batch API (`POST /api/v1/batches`, then poll). This is not OpenAI's file-upload batch API. `receive` only enqueues. `check` submits and polls, so the agent needs a schedule (default `every_1m`). There is no dry run; use `OpenrouterLlmAgent` to test a prompt.
+
+Queued events that share a model are submitted as one batch when `memory_messages` is `0`. When it is greater than 0, only one request is in flight, and its reply is stored before the next request is sent. Requests inside one batch cannot see each other's replies.
+
+A batch is cheaper only when that model's batch price is lower than its sync price. The default model is `deepseek/deepseek-v4.1-flash-1214`.
+
+Options match the synchronous agent. Batch events also include `batch_id`.

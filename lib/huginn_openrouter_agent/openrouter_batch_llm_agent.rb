@@ -4,7 +4,7 @@ module Agents
   class OpenrouterBatchLlmAgent < Agent
     include OpenrouterLlmConcern
 
-    default_schedule 'every_1m'
+    default_schedule 'every_10m'
 
     STALE_AFTER = 96.hours
     STALE_AFTER_LABEL = '96 hours'.freeze
